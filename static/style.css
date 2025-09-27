@@ -1,0 +1,90 @@
+/* Background + overall feel */
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg,#e0f7fa,#e1bee7);
+    margin: 0;
+    padding: 0;
+}
+
+/* Heading */
+h1 {
+    text-align: center;
+    color: #333;
+    padding: 20px 0;
+    font-size: 2rem;
+    text-shadow: 1px 1px #fff;
+}
+
+/* Form box */
+form {
+    background: #ffffffcc;
+    width: 80%;
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 15px;
+}
+
+/* Inputs & button */
+input, select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+input:focus, select:focus {
+    border-color: #6200ea;
+    outline: none;
+    box-shadow: 0 0 5px #6200ea55;
+}
+input[type="submit"] {
+    grid-column: 1/-1;
+    background: #6200ea;
+    color: #fff;
+    cursor: pointer;
+    font-weight: bold;
+}
+input[type="submit"]:hover {
+    background: #4a00b8;
+}
+
+/* Table styling */
+table {
+    width: 95%;
+    margin: 30px auto;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+th, td {
+    padding: 12px 10px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+th {
+    background: #6200ea;
+    color: #fff;
+}
+tr:nth-child(even) { background: #f7f7f7; }
+
+/* Status color codes */
+tr.Finding      td { background: #fff3e0; }
+tr.Applied      td { background: #e0f7fa; }
+tr.In_Process   td { background: #e8f5e9; }
+tr.Referred     td { background: #ede7f6; }
+tr.Interview    td { background: #fff8e1; }
+tr.Reject       td { background: #ffebee; }
+tr.Offer        td { background: #e0f7fa; }
+
+.pending {
+    background: #ffb3b3 !important;
+    font-weight: bold;
+}

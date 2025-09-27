@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Uddesh 4.0 Tracker</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Uddesh 4.0 – Job Tracker</h1>
+    <form method="POST">
+        <input type="text" name="company" placeholder="Company Name" required>
+        <input type="text" name="role" placeholder="Role / Designation" required>
+        <input type="url" name="job_link" placeholder="Job Link (URL)">
+        <select name="status" required>
+            <option value="">--Select Status--</option>
+            <option value="Finding">Finding</option>
+            <option value="Applied">Applied</option>
+            <option value="In Process">In Process</option>
+            <option value="Referred">Referred</option>
+            <option value="Interview">Interview</option>
+            <option value="Reject">Reject</option>
+            <option value="Offer">Offer</option>
+        </select>
+        <input type="date" name="apply_date" required>
+
+        <input type="text" name="referral_name" placeholder="Referral Name">
+        <input type="text" name="contact_number" placeholder="Contact Number">
+        <input type="email" name="email" placeholder="Email ID">
+        <input type="url" name="linkedin" placeholder="LinkedIn Link">
+
+        <input type="date" name="last_followup" placeholder="Last Follow-up Date">
+        <input type="submit" value="Add Job">
+    </form>
+
+    <h2>All Applications</h2>
+    <table>
+        <tr>
+            <th>Company</th>
+            <th>Role</th>
+            <th>Job Link</th>
+            <th>Status</th>
+            <th>Apply Date</th>
+            <th>Referral Name</th>
+            <th>Contact Number</th>
+            <th>Email</th>
+            <th>LinkedIn</th>
+            <th>Last Follow-up</th>
+            <th>Priority</th>
+        </tr>
+        {% for row in data %}
+        <tr class="{{ row.Status.replace(' ', '_') }}">
+            <td>{{ row.Company }}</td>
+            <td>{{ row.Role }}</td>
+            <td>
+                {% if row.Job_Link %}<a href="{{ row.Job_Link }}" target="_blank">Link</a>{% endif %}
+            </td>
+            <td>{{ row.Status }}</td>
+            <td>{{ row.Apply_Date }}</td>
+            <td>{{ row.Referral_Name }}</td>
+            <td>{{ row.Contact_Number }}</td>
+            <td>{{ row.Email }}</td>
+            <td>
+                {% if row.LinkedIn %}<a href="{{ row.LinkedIn }}" target="_blank">LinkedIn</a>{% endif %}
+            </td>
+            <td class="{% if row.pending %}pending{% endif %}">{{ row.Last_Followup }}</td>
+            <td>{{ row.pending }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Dashboard</h2>
+    <div style="text-align:center;">
+        <img src="{{ chart }}" alt="Status Chart">
+    </div>
+</body>
+</html>
